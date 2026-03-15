@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2x1ttpl0tboj"
+path="res://.godot/imported/KSI - Thick Of It (feat. Trippie Redd) [Official Lyric Video].mp3-dceeb60f3d1c46a36bd4f513baf66cdd.mp3str"
+
+[deps]
+
+source_file="res://KSI - Thick Of It (feat. Trippie Redd) [Official Lyric Video].mp3"
+dest_files=["res://.godot/imported/KSI - Thick Of It (feat. Trippie Redd) [Official Lyric Video].mp3-dceeb60f3d1c46a36bd4f513baf66cdd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://o88h0vaggcv8"]
+
+[ext_resource type="Texture2D" uid="uid://rjbb46s8hi6l" path="res://scrpts/Character_sheet.png" id="1_0bnu1"]
+
+[sub_resource type="GDScript" id="GDScript_0bnu1"]
+resource_name = "left_right"
+script/source = "extends CharacterBody2D
+
+@export var speed = 80
+@export var patrol_distance = 120
+var direction = -1
+var gravity = 900
+var start_x
+
+func _ready():
+	start_x = global_position.x
+
+func _physics_process(delta):
+
+	# gravity
+	if not is_on_floor():
+		velocity.y += gravity * delta
+
+	# horizontal movement
+	velocity.x = direction * speed
+
+	# patrol limit
+	if abs(global_position.x - start_x) > patrol_distance:
+		direction *= -1
+
+	move_and_slide()
+
+	# kill player on touch
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		if collision.get_collider().name == \"Player\":
+			get_tree().reload_current_scene()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xxrv"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skx2t"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(100, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnbgr"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(200, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1i15"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(700, 100, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_we8h1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xxrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skx2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnbgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1i15")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xxrv"]
+radius = 9.248318
+
+[node name="boss" type="CharacterBody2D" unique_id=1405107190]
+script = SubResource("GDScript_0bnu1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=928116843]
+scale = Vector2(1.755, 2)
+sprite_frames = SubResource("SpriteFrames_we8h1")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=71701806]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1889258787]
+texture_filter = 1
+position = Vector2(-1, 2.9999998)
+scale = Vector2(3.4615827, 3.680719)
+shape = SubResource("CircleShape2D_6xxrv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

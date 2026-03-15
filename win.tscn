@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c5gkw63hfel4a"]
+
+[ext_resource type="Texture2D" uid="uid://xrh3tjgfqex3" path="res://assets/alienyummyintummy.webp" id="1_yblwc"]
+[ext_resource type="Texture2D" uid="uid://cnjdqg4sjns6m" path="res://assets/caseohthumbsup.jpg" id="2_u4bre"]
+[ext_resource type="Texture2D" uid="uid://b1d3i1lv61dhk" path="res://assets/labububu.jpg" id="3_4x0fk"]
+[ext_resource type="Texture2D" uid="uid://1w5y20uj6euq" path="res://assets/trala10.jpg" id="4_8e1nn"]
+
+[node name="WIN" type="ColorRect" unique_id=27518511]
+offset_right = 1159.0
+offset_bottom = 655.0
+
+[node name="Alienyummyintummy" type="Sprite2D" parent="." unique_id=2095054545]
+position = Vector2(232, 469)
+scale = Vector2(0.3, 0.298)
+texture = ExtResource("1_yblwc")
+
+[node name="Caseohthumbsup" type="Sprite2D" parent="." unique_id=841682406]
+position = Vector2(913.00006, 173.00006)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_u4bre")
+
+[node name="Labububu" type="Sprite2D" parent="." unique_id=1340121615]
+position = Vector2(220, 144)
+texture = ExtResource("3_4x0fk")
+
+[node name="Trala10" type="Sprite2D" parent="." unique_id=2004752072]
+position = Vector2(855, 511)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_8e1nn")
+
+[node name="Label" type="Label" parent="." unique_id=572059488]
+layout_mode = 0
+offset_right = 1190.0
+offset_bottom = 461.0
+theme_override_colors/font_color = Color(0, 0.3815036, 0.5666414, 1)
+theme_override_font_sizes/font_size = 40
+text = "YOU WIN! GET A JOB YOU JOBLESS, UNEMPLOYED, 
+MAIDENLESS, FART SMELLING SHOWERLESS  
+67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67
+67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 69 69 69 
+676766767676767676767676767676767676767676767676767
+6767676767676767676767420420420420424024269696969696
+21212121212121212121212121212121212121212121212121
+12121212121212121212121212121"
